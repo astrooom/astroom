@@ -59,7 +59,7 @@ export const experience: Entry[] = [
         logo: "/ultra-sh-icon.svg",
         period: "2026 – Present",
         description:
-          "Cloud infrastructure built for AI agents: fast VPS on AMD EPYC hardware with dedicated RAM, NVMe storage and predictable monthly pricing. In early access since October 2026.",
+          "Cloud infrastructure built for AI agents: fast VPS on AMD Ryzen hardware with dedicated RAM, NVMe storage and predictable monthly pricing. In early access since October 2026.",
       },
       {
         org: "UltraServers",
