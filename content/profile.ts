@@ -32,7 +32,8 @@ export const profile = {
 };
 
 export type Entry = {
-  title: string;
+  /** Role. Optional on a service nested under a group, which shares the group's role. */
+  title?: string;
   org: string;
   url?: string;
   logo?: string;
@@ -40,22 +41,51 @@ export type Entry = {
   description: string;
   bullets?: string[];
   stack?: string;
+  /** Keep the entry in the data but leave it off the site. */
+  hidden?: boolean;
+  /** Services run by the same team, shown nested under this entry. */
+  services?: Entry[];
 };
 
 export const experience: Entry[] = [
   {
     title: "Lead Architect & Developer",
-    org: "ultra.sh",
-    url: "https://ultra.sh",
-    period: "Launching Autumn 2026",
+    org: "SlashN",
+    period: "July 2022 – Present",
     description:
-      "VPS hosting platform offering fast, affordable cloud servers. Currently being built, with public release planned for autumn 2026.",
+      "The team behind UltraServers and ultra.sh. I have been with it since its inception, leading architecture and development across both services.",
+    services: [
+      {
+        org: "ultra.sh",
+        url: "https://ultra.sh",
+        logo: "/ultra-sh-icon.svg",
+        period: "2026 – Present",
+        description:
+          "Cloud infrastructure built for AI agents: fast VPS on AMD EPYC hardware with dedicated RAM, NVMe storage and predictable monthly pricing. In early access since October 2026.",
+      },
+      {
+        org: "UltraServers",
+        url: "https://ultraservers.com",
+        logo: "/ultraservers_logo_transparent.png",
+        period: "July 2022 – Present",
+        description:
+          "As a foundational member from UltraServers' inception, pioneered the development of a high-performance game hosting service, laying the groundwork for its significant growth and success in supporting thousands of concurrent users and a rapidly expanding global community.",
+        bullets: [
+          "Engineering robust infrastructure designed to exceed industry standards",
+          "Providing technical leadership in platform development",
+          "Driving innovation and optimizing complex systems for peak performance",
+          "Maintaining high code quality standards and scalability",
+          "Full-stack development in Next.js, Python, PHP and SQL",
+        ],
+      },
+    ],
   },
   {
     title: "Technical Operations Manager",
     org: "Dokibird",
     url: "https://www.youtube.com/@Dokibird",
     logo: "/dokibird-logo.jpg",
+    hidden: true,
     period: "June 2025 – Early 2026",
     description:
       "Managed end-to-end technical infrastructure and operational efficiency for globally recognized content creator Dokibird (85M+ YouTube views, 200K+ followers on Twitch). Ensured seamless streaming operations and technical excellence.",
@@ -67,33 +97,17 @@ export const experience: Entry[] = [
     ],
   },
   {
-    title: "CEO",
+    title: "Founder & Independent Consultant",
     org: "AB Buddleja",
     logo: "/ab-buddleja.png",
     period: "October 2022 – Present",
     description:
-      "As a self-employed professional operating through my own limited company, I provide specialized technical operations services to a diverse portfolio of clients, focusing on delivering high-impact solutions and driving operational excellence.",
+      "My own limited company, founded so I can work as an independent consultant. Through it I take on technical operations and development engagements for a range of clients.",
     bullets: [
-      "Managing the company operations (accounting, filing taxes, business development)",
+      "Running the company myself: accounting, tax filing and business development",
       "Providing technical operations consultancy services",
       "Delivering high-quality solutions to meet diverse client needs",
       "Building long-term client relationships",
-    ],
-  },
-  {
-    title: "Lead Architect & Developer",
-    org: "UltraServers",
-    url: "https://ultraservers.com",
-    logo: "/ultraservers_logo_transparent.png",
-    period: "July 2022 – Present",
-    description:
-      "As a foundational member from UltraServers' inception, pioneered the development of a high-performance game hosting service, laying the groundwork for its significant growth and success in supporting thousands of concurrent users and a rapidly expanding global community.",
-    bullets: [
-      "Engineering robust infrastructure designed to exceed industry standards",
-      "Providing technical leadership in platform development",
-      "Driving innovation and optimizing complex systems for peak performance",
-      "Maintaining high code quality standards and scalability",
-      "Full-stack development in Next.js, Python, PHP and SQL",
     ],
   },
   {
@@ -187,12 +201,62 @@ export const skills: { group: string; items: string[] }[] = [
   },
 ];
 
-export const education = {
-  degree: "Bachelor of Science in Informatics",
-  school: "University of Gothenburg",
-  period: "August 2020 – June 2023",
-  description:
-    "The program combined technical depth with organizational and systems thinking, covering software engineering, user-centered design, information systems, and organizational knowledge.",
+export type Course = {
+  name: string;
+  code: string;
+  /** Higher education credits (hp). */
+  credits: number;
+  status: "completed" | "in-progress";
 };
+
+export const education: {
+  degree: string;
+  /** Programme name and code as the university lists it. */
+  programme: string;
+  school: string;
+  credits: number;
+  period: string;
+  description?: string;
+  /** Most recent first. */
+  courses: Course[];
+}[] = [
+  {
+    degree: "Master's in Human-Centered Artificial Intelligence",
+    programme: "Human-centered Artificial Intelligence Master's Programme (T2HAI)",
+    school: "University of Gothenburg",
+    credits: 120,
+    period: "Autumn 2026 – Present",
+    courses: [
+      { name: "Interaction Design and AI", code: "TIA405", credits: 15, status: "in-progress" },
+      { name: "Introduction to Human-centered AI", code: "TIA400", credits: 15, status: "completed" },
+    ],
+  },
+  {
+    degree: "Bachelor of Science in Informatics",
+    programme: "Information Systems: The Digitalisation of Society, Bachelor's Programme (N1SVP)",
+    school: "University of Gothenburg",
+    credits: 180,
+    period: "August 2020 – June 2023",
+    description:
+      "The program combined technical depth with organizational and systems thinking, covering software engineering, user-centered design, information systems, and organizational knowledge.",
+    courses: [
+      { name: "Bachelor's Thesis in Informatics", code: "TIG335", credits: 15, status: "completed" },
+      { name: "Research Method", code: "TIG334", credits: 15, status: "completed" },
+      { name: "Design and AI", code: "TIG330", credits: 15, status: "completed" },
+      { name: "Programming Mobile Apps in Flutter", code: "TIG333", credits: 15, status: "completed" },
+      { name: "Online platforms for lifelong learning", code: "TIG325", credits: 15, status: "completed" },
+      { name: "Artificial Intelligence 2: Machine Learning and Data Analysis", code: "TIG117", credits: 7.5, status: "completed" },
+      { name: "Business Analytics", code: "TIG324", credits: 7.5, status: "completed" },
+      { name: "Strategy, architecture and governance", code: "TIG322", credits: 15, status: "completed" },
+      { name: "Organizations", code: "TIG321", credits: 15, status: "completed" },
+      { name: "Challenge Driven Development: An Introduction", code: "TIG314", credits: 15, status: "completed" },
+      { name: "Programming, Intermediate Course", code: "TIG054", credits: 7.5, status: "completed" },
+      { name: "Databases", code: "TIG313", credits: 7.5, status: "completed" },
+      { name: "Human-Computer Interaction", code: "TIG312", credits: 7.5, status: "completed" },
+      { name: "Introduction to Programming", code: "TIG003", credits: 7.5, status: "completed" },
+      { name: "The Digitalization of Society", code: "TIG311", credits: 15, status: "completed" },
+    ],
+  },
+];
 
 export const languages = ["English", "Swedish", "Spanish"];

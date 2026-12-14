@@ -6,7 +6,7 @@ export function ExperienceSection() {
   return (
     <Section id="experience" title="Experience">
       <ol className="divide-y divide-border">
-        {experience.map((entry) => (
+        {experience.filter((entry) => !entry.hidden).map((entry) => (
           <EntryItem key={`${entry.org}-${entry.title}`} entry={entry} />
         ))}
       </ol>
