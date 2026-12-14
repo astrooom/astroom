@@ -5,27 +5,35 @@
 /* Color tokens as RGB triplets so Tailwind can apply opacity modifiers. */
 :root {
   color-scheme: light;
-  --c-bg: 252 252 251;
-  --c-surface: 244 244 242;
-  --c-fg: 23 23 23;
-  --c-muted: 107 107 107;
-  --c-border: 225 225 221;
+  --c-bg: 253 253 252;
+  --c-surface: 246 246 244;
+  --c-tile: 255 255 255;
+  --c-fg: 20 20 19;
+  --c-body: 52 52 50;
+  --c-muted: 107 107 103;
+  --c-border: 230 230 226;
+  --c-accent: 22 140 82;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --c-bg: 15 17 21;
-    --c-surface: 24 27 33;
-    --c-fg: 229 229 229;
-    --c-muted: 150 150 150;
-    --c-border: 44 48 56;
+    --c-bg: 15 16 19;
+    --c-surface: 23 25 30;
+    --c-tile: 30 33 39;
+    --c-fg: 237 237 235;
+    --c-body: 200 201 204;
+    --c-muted: 146 148 153;
+    --c-border: 38 41 48;
+    --c-accent: 74 201 134;
   }
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    font-feature-settings: "calt", "cv05", "cv08", "ss03";
+    text-rendering: optimizeLegibility;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -35,18 +43,32 @@
   }
 
   ::selection {
-    background-color: rgb(var(--c-fg) / 0.15);
+    background-color: rgb(var(--c-fg) / 0.14);
   }
 
   :focus-visible {
     outline: 2px solid rgb(var(--c-fg));
-    outline-offset: 2px;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 
 @layer components {
-  /* Inline text link: plain underline that darkens on hover. */
+  /* Inline text link: hairline underline that darkens on hover. */
   .link {
-    @apply underline decoration-muted/50 decoration-1 underline-offset-4 hover:decoration-fg;
+    @apply text-fg underline decoration-muted/40 decoration-1 underline-offset-4 transition-colors hover:decoration-fg motion-reduce:transition-none;
+  }
+
+  /* Dash-marked list used for responsibilities and competencies. */
+  .dash-list > li {
+    @apply relative pl-5;
+  }
+  .dash-list > li::before {
+    content: "";
+    @apply absolute left-0 top-[0.8em] h-px w-2.5 bg-muted/60;
   }
 }

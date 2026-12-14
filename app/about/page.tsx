@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { profile } from "@/content/profile";
-import { PageTitle } from "@/components/section";
+import { Section } from "@/components/section";
 import { AboutBody } from "@/components/sections/about";
 import { ExperienceSection } from "@/components/sections/experience";
 import { SkillsSection } from "@/components/sections/skills";
@@ -16,12 +16,12 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <PageTitle title="About">
-        {profile.name} · {profile.title}
-      </PageTitle>
-      <div className="mt-8">
+      <Section id="about" title="About" lead>
+        <p className="mb-6 leading-7 text-muted">
+          {profile.name} · {profile.title}
+        </p>
         <AboutBody />
-      </div>
+      </Section>
       <ExperienceSection />
       <SkillsSection />
       <EducationSection />

@@ -1,42 +1,39 @@
 import type { ReactNode } from "react";
 
 /**
- * A titled page section. A top rule and a real heading separate it from the
- * previous section; `scroll-mt` keeps the heading clear of the sticky header
- * when jumped to from the menu.
+ * A titled page section. A full-width rule separates it from the previous one.
+ * From `md` up the title sits in a left rail and stays pinned beside the
+ * section while it scrolls; below that it stacks above the content.
+ * `scroll-mt` keeps the rule just under the sticky header when jumped to.
  */
 export function Section({
   id,
   title,
-  bare = false,
+  lead = false,
   children,
 }: {
   id: string;
   title: string;
-  /** Omit the rule and heading, for a sub-page whose h1 already names the section. */
-  bare?: boolean;
+  /** First block of a sub-page: its title is the page's h1 and there is no rule above. */
+  lead?: boolean;
   children: ReactNode;
 }) {
-  if (bare) {
-    return (
-      <section id={id} aria-label={title} className="mt-8 scroll-mt-28 sm:scroll-mt-20">
-        {children}
-      </section>
-    );
-  }
+  const Heading = lead ? "h1" : "h2";
   return (
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className="mt-14 scroll-mt-28 border-t border-border pt-8 sm:mt-16 sm:scroll-mt-20"
+      className={`scroll-mt-11 py-12 md:grid md:scroll-mt-14 md:grid-cols-[9.5rem_minmax(0,1fr)] md:gap-x-10 md:py-16 ${
+        lead ? "" : "border-t border-border"
+      }`}
     >
-      <h2
+      <Heading
         id={`${id}-heading`}
-        className="text-xl font-semibold tracking-tight"
+        className="text-xl font-semibold leading-7 tracking-tight text-fg md:sticky md:top-[5.5rem] md:self-start"
       >
         {title}
-      </h2>
-      <div className="mt-6">{children}</div>
+      </Heading>
+      <div className="mt-6 md:mt-0">{children}</div>
     </section>
   );
 }
@@ -63,18 +60,20 @@ export function ExtLink({
   );
 }
 
-/** Page title block for sub-pages (the sticky header already links home). */
-export function PageTitle({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) {
+/** Small "opens elsewhere" arrow that follows an external link's label. */
+export function ExternalArrow() {
   return (
-    <section>
-      <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
-      <div className="mt-2 leading-7 text-muted">{children}</div>
-    </section>
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 12 12"
+      className="ml-1 inline-block h-[0.6em] w-[0.6em] -translate-y-[0.15em] text-muted transition-colors group-hover:text-fg motion-reduce:transition-none"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M3 9 9 3M4 3h5v5" />
+    </svg>
   );
 }

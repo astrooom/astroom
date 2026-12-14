@@ -1,6 +1,6 @@
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { profile } from "@/content/profile";
-import { ExtLink, Section } from "@/components/section";
+import { ExternalArrow, Section } from "@/components/section";
 
 export function ContactSection() {
   const rows: { label: string; value: ReactNode }[] = [
@@ -15,14 +15,24 @@ export function ContactSection() {
     {
       label: "Phone",
       value: (
-        <a href={`tel:${profile.phone}`} className="link">
+        <a href={`tel:${profile.phone}`} className="link tabular-nums">
           {profile.phone}
         </a>
       ),
     },
     {
       label: "GitHub",
-      value: <ExtLink href={profile.github}>github.com/astrooom</ExtLink>,
+      value: (
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="link group"
+        >
+          github.com/astrooom
+          <ExternalArrow />
+        </a>
+      ),
     },
     { label: "Discord", value: profile.discord },
     {
@@ -33,14 +43,15 @@ export function ContactSection() {
 
   return (
     <Section id="contact" title="Contact">
-      <dl className="grid leading-7 sm:grid-cols-[8rem_1fr] sm:gap-x-6 sm:gap-y-2">
+      <dl className="space-y-4 sm:space-y-3">
         {rows.map((row) => (
-          <Fragment key={row.label}>
-            <dt className="mt-3 text-sm font-medium text-muted first:mt-0 sm:mt-0 sm:pt-0.5">
-              {row.label}
-            </dt>
-            <dd className="break-words">{row.value}</dd>
-          </Fragment>
+          <div
+            key={row.label}
+            className="sm:grid sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-x-6"
+          >
+            <dt className="text-sm leading-7 text-muted">{row.label}</dt>
+            <dd className="break-words leading-7 text-fg">{row.value}</dd>
+          </div>
         ))}
       </dl>
     </Section>

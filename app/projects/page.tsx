@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { PageTitle } from "@/components/section";
 import { ProjectsSection } from "@/components/sections/projects";
 import { ExperienceSection } from "@/components/sections/experience";
 import { ContactSection } from "@/components/sections/contact";
@@ -13,11 +12,15 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <>
-      <PageTitle title="Projects">
-        Current projects and the professional roles that have shaped my work in
-        DevOps engineering, full-stack development, and technical operations.
-      </PageTitle>
-      <ProjectsSection bare />
+      <ProjectsSection
+        lead
+        intro={
+          <p className="mb-9 leading-7 text-muted">
+            Current projects and the professional roles that have shaped my work in
+            DevOps engineering, full-stack development, and technical operations.
+          </p>
+        }
+      />
       <ExperienceSection />
       <ContactSection />
     </>

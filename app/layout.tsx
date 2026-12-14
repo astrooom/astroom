@@ -1,8 +1,17 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { profile } from "@/content/profile";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
+
+/** Inter variable, latin subset, self-hosted (one 48 kB file covers every weight). */
+const inter = localFont({
+  src: "./fonts/inter-latin-var.woff2",
+  weight: "100 900",
+  display: "swap",
+  variable: "--font-inter",
+});
 
 const siteTitle = `${profile.alias} · Portfolio | DevOps & Full-Stack Developer`;
 const siteDescription =
@@ -140,7 +149,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" id="top">
+    <html lang="en" id="top" className={inter.variable}>
       <body className="min-h-screen bg-bg font-sans text-fg antialiased">
         <script
           type="application/ld+json"
@@ -148,12 +157,12 @@ export default function RootLayout({
         />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-bg focus:px-3 focus:py-2 focus:ring-2 focus:ring-fg"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-bg focus:px-3 focus:py-2 focus:text-sm focus:font-medium"
         >
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main" className="mx-auto max-w-measure px-5 pt-12 sm:px-6 sm:pt-16">
+        <main id="main" className="mx-auto max-w-page px-4 sm:px-8">
           {children}
         </main>
         <SiteFooter />
