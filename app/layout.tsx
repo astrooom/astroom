@@ -66,7 +66,6 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     images: ["/astroom_planet.png"],
-    creator: profile.xHandle,
   },
   alternates: {
     canonical: "/",
@@ -116,7 +115,7 @@ const structuredData = {
     "Database Administration",
     "Network Security",
   ],
-  sameAs: [profile.github, profile.x],
+  sameAs: [profile.github],
   worksFor: [
     {
       "@type": "Organization",

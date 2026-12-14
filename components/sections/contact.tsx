@@ -24,10 +24,6 @@ export function ContactSection() {
       label: "GitHub",
       value: <ExtLink href={profile.github}>github.com/astrooom</ExtLink>,
     },
-    {
-      label: "X",
-      value: <ExtLink href={profile.x}>{profile.xHandle}</ExtLink>,
-    },
     { label: "Discord", value: profile.discord },
     {
       label: "Company",

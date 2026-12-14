@@ -17,10 +17,6 @@ export function Hero() {
         <ExtLink href={profile.github} className="text-fg">
           GitHub
         </ExtLink>
-        {" · "}
-        <ExtLink href={profile.x} className="text-fg">
-          X
-        </ExtLink>
         {" · "}Discord: <span className="text-fg">{profile.discord}</span>
       </p>
     </section>

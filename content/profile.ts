@@ -11,8 +11,6 @@ export const profile = {
   phone: "+46707228827",
   website: "https://astroom.dev",
   github: "https://github.com/astrooom",
-  x: "https://x.com/astroomdev",
-  xHandle: "@astroomdev",
   discord: "astroom",
   company: {
     name: "AB Buddleja",
